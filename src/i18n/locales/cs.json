@@ -1,0 +1,124 @@
+{
+  "nav": {
+    "about": "O mně",
+    "trips": "Cesty",
+    "projects": "Projekty",
+    "contact": "Kontakt",
+    "admin": "Admin",
+    "signIn": "Přihlásit se"
+  },
+  "meta": {
+    "siteName": "Web",
+    "siteDescription": "Cestovní zápisník a portfolio projektů.",
+    "homeTitle": "Domů",
+    "aboutTitle": "O mně",
+    "tripsTitle": "Cesty",
+    "projectsTitle": "Projekty",
+    "contactTitle": "Kontakt",
+    "signInTitle": "Přihlášení",
+    "tripFallback": "Cesta"
+  },
+  "about": {
+    "heading": "O mně",
+    "intro": "Něco málo o tom, kdo jsem, kde jsem pracoval a co rád stavím.",
+    "experience": "Pracovní zkušenosti",
+    "education": "Vzdělání",
+    "skills": "Dovednosti",
+    "present": "Současnost"
+  },
+  "footer": {
+    "copyright": "© {year} petr",
+    "builtWith": "postaveno na Vue · FastAPI · ☕"
+  },
+  "common": {
+    "loading": "načítám…",
+    "languages": {
+      "cs": "Čeština",
+      "en": "Angličtina",
+      "es": "Španělština"
+    },
+    "languageShort": {
+      "cs": "CS",
+      "en": "EN",
+      "es": "ES"
+    }
+  },
+  "a11y": {
+    "title": "Přístupnost",
+    "close": "Zavřít",
+    "fontSize": "Velikost písma",
+    "contrast": "Vysoký kontrast",
+    "reduceMotion": "Omezit animace",
+    "underline": "Podtrhnout odkazy a větší cíle",
+    "reset": "Obnovit výchozí",
+    "skipToContent": "Přeskočit na obsah",
+    "primaryNav": "Hlavní",
+    "menu": "Menu",
+    "imageViewer": "Prohlížeč obrázků"
+  },
+  "home": {
+    "kicker": "// cestovní deník & kód",
+    "heroLine1": "Příběhy z cest,",
+    "heroAccent": "věci, které stavím",
+    "heroLine2": "po cestě.",
+    "intro": "Malý kout internetu pro výpravy, fotky a vedlejší projekty, na kterých si hraji mezi lety.",
+    "ctaTrips": "Prozkoumat cesty",
+    "ctaProjects": "Prohlédnout projekty",
+    "stats": {
+      "trips": "Cesty",
+      "projects": "Projekty"
+    },
+    "terminal": {
+      "whoami": "petr — cestovatel · vývojář",
+      "stack": "Vue · TypeScript · FastAPI · Postgres",
+      "nextAdventure": "rezervuji lety"
+    },
+    "featuredTrips": "Vybrané cesty",
+    "latestProjects": "Nejnovější projekty",
+    "viewAll": "Zobrazit vše →"
+  },
+  "trips": {
+    "heading": "Cestovní deník",
+    "intro": "Poznámky, trasy a fotky z míst, kterými jsem prošel.",
+    "empty": "Zatím žádné cesty.",
+    "readMore": "číst dál →",
+    "noImage": "{ bez_fotky }"
+  },
+  "tripDetail": {
+    "gallery": "Galerie"
+  },
+  "projects": {
+    "heading": "Co stavím",
+    "intro": "Vedlejší projekty, experimenty a nástroje — většinou postavené o víkendech.",
+    "empty": "Zatím žádné projekty.",
+    "code": "⌥ Kód",
+    "live": "↗ Live",
+    "private": "// soukromé"
+  },
+  "contact": {
+    "heading": "Pozdrav",
+    "intro": "Máš otázku, nápad, nebo si chceš jen vyměnit tipy na cesty? Napiš — přistane mi to rovnou v inboxu.",
+    "terminal": {
+      "command": "mail --to petr",
+      "awaiting": "čekám na zprávu"
+    },
+    "form": {
+      "name": "Jméno",
+      "email": "E-mail",
+      "subject": "Předmět",
+      "message": "Zpráva",
+      "send": "Odeslat zprávu",
+      "sending": "Odesílám…"
+    },
+    "validation": {
+      "name": "Napiš nám prosím své jméno.",
+      "email": "Zadej platnou e-mailovou adresu.",
+      "subject": "Napiš prosím předmět zprávy.",
+      "message": "Napiš prosím ještě pár slov."
+    },
+    "success": {
+      "title": "Zpráva odeslána!",
+      "body": "Díky — brzy se ozvu."
+    }
+  }
+}

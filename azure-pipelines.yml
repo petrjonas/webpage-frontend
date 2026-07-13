@@ -1,0 +1,110 @@
+# Frontend pipeline — builds the `web-frontend` image and deploys the frontend
+# Container App. The image is env-agnostic (API URL injected at runtime), so the
+# same tag is promoted from Dev to Prod.
+#
+# Lives at the root of the frontend repo. Variable groups web-dev / web-prod
+# provide: azureSubscription, resourceGroup, frontendApp, apiBaseUrl.
+# Environment `prod` needs an Approval check.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+variables:
+  dockerRegistryServiceConnection: 'acr-connection'
+  containerRegistry: 'REPLACE_ME.azurecr.io'
+  imageName: 'web-frontend'
+  tag: '$(Build.BuildId)'
+  vmImageName: 'ubuntu-latest'
+
+stages:
+  - stage: Validate
+    displayName: Type-check
+    jobs:
+      - job: validate
+        pool: { vmImage: $(vmImageName) }
+        steps:
+          - task: NodeTool@0
+            inputs: { versionSpec: '20.x' }
+          - script: npm install
+            displayName: Install deps
+          - script: npm run type-check
+            displayName: Type-check
+
+  - stage: BuildPush
+    displayName: Build & push image
+    dependsOn: Validate
+    condition: succeeded()
+    jobs:
+      - job: image
+        pool: { vmImage: $(vmImageName) }
+        steps:
+          - task: Docker@2
+            displayName: Log in to ACR
+            inputs:
+              command: login
+              containerRegistry: $(dockerRegistryServiceConnection)
+          - script: |
+              set -euo pipefail
+              REG='$(containerRegistry)'; TAG='$(tag)'; NAME='$(imageName)'
+              docker build --target prod -f Dockerfile -t "$REG/$NAME:$TAG" -t "$REG/$NAME:latest" .
+              docker push "$REG/$NAME:$TAG"
+              docker push "$REG/$NAME:latest"
+            displayName: Build & push $(imageName)
+
+  - stage: DeployDev
+    displayName: Deploy → Dev
+    dependsOn: BuildPush
+    condition: succeeded()
+    variables:
+      - group: web-dev
+    jobs:
+      - deployment: deploy
+        displayName: Update Dev frontend
+        pool: { vmImage: $(vmImageName) }
+        environment: dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: az containerapp update
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      az containerapp update -g '$(resourceGroup)' -n '$(frontendApp)' \
+                        --image '$(containerRegistry)/$(imageName):$(tag)' \
+                        --set-env-vars API_BASE_URL='$(apiBaseUrl)'
+
+  - stage: DeployProd
+    displayName: Deploy → Prod
+    dependsOn: DeployDev
+    condition: succeeded()
+    variables:
+      - group: web-prod
+    jobs:
+      - deployment: deploy
+        displayName: Update Prod frontend
+        pool: { vmImage: $(vmImageName) }
+        environment: prod
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: az containerapp update
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      az containerapp update -g '$(resourceGroup)' -n '$(frontendApp)' \
+                        --image '$(containerRegistry)/$(imageName):$(tag)' \
+                        --set-env-vars API_BASE_URL='$(apiBaseUrl)'

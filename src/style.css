@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Visible focus indicator for keyboard users across all interactive elements. */
+  :focus-visible {
+    outline: 2px solid theme(colors.brand.600);
+    outline-offset: 2px;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-600 via-brand-500 to-lagoon-500 bg-[length:200%_100%] text-white shadow-glow hover:-translate-y-0.5 hover:bg-right active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .btn-outline {
+    @apply btn border border-slate-200 bg-white/70 text-slate-700 backdrop-blur hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-200;
+  }
+  .card-hover {
+    @apply card hover:-translate-y-1 hover:border-brand-300 hover:shadow-glow;
+  }
+  .glass {
+    @apply border border-white/60 bg-white/70 backdrop-blur-xl;
+  }
+  .kicker {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-600;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-600 via-violet-500 to-lagoon-500 bg-clip-text text-transparent;
+  }
+  .nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+  .nav-link.router-link-active {
+    @apply bg-brand-50 text-brand-700;
+  }
+}
+
+/* ============================================================
+   Accessibility: user preferences (toggled from the a11y panel)
+   plus respect for the OS "reduce motion" setting.
+   ============================================================ */
+
+/* Larger base font — everything is rem-based, so this scales the whole UI. */
+html.a11y-font-2 {
+  font-size: 112.5%;
+}
+html.a11y-font-3 {
+  font-size: 125%;
+}
+
+/* Reduce motion: user toggle or OS preference. */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Underline links + larger (>=44px) click targets. */
+html.a11y-underline a {
+  text-decoration: underline;
+}
+html.a11y-underline .btn,
+html.a11y-underline .nav-link,
+html.a11y-underline button {
+  min-height: 44px;
+}
+
+/* High contrast: darken muted text, strengthen borders, bolden/underline links. */
+html.a11y-contrast body {
+  color: #0f172a;
+}
+html.a11y-contrast .text-slate-300,
+html.a11y-contrast .text-slate-400,
+html.a11y-contrast .text-slate-500 {
+  color: #1e293b !important;
+}
+html.a11y-contrast a:not(.btn):not(.nav-link) {
+  color: #1d4ed8 !important;
+  text-decoration: underline;
+}
+html.a11y-contrast .card,
+html.a11y-contrast .input,
+html.a11y-contrast .btn-outline,
+html.a11y-contrast .tag {
+  border-color: #0f172a !important;
+}
+html.a11y-contrast .btn-ghost {
+  color: #0f172a !important;
+}
+html.a11y-contrast .kicker {
+  color: #1d4ed8 !important;
+}

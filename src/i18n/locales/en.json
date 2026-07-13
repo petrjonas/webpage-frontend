@@ -1,0 +1,124 @@
+{
+  "nav": {
+    "about": "About",
+    "trips": "Trips",
+    "projects": "Projects",
+    "contact": "Contact",
+    "admin": "Admin",
+    "signIn": "Sign in"
+  },
+  "meta": {
+    "siteName": "Web",
+    "siteDescription": "Personal travel journal and project portfolio.",
+    "homeTitle": "Home",
+    "aboutTitle": "About",
+    "tripsTitle": "Trips",
+    "projectsTitle": "Projects",
+    "contactTitle": "Contact",
+    "signInTitle": "Sign in",
+    "tripFallback": "Trip"
+  },
+  "about": {
+    "heading": "About me",
+    "intro": "A bit about who I am, where I have worked and what I like to build.",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "present": "Present"
+  },
+  "footer": {
+    "copyright": "© {year} petr",
+    "builtWith": "built with Vue · FastAPI · ☕"
+  },
+  "common": {
+    "loading": "loading…",
+    "languages": {
+      "cs": "Czech",
+      "en": "English",
+      "es": "Spanish"
+    },
+    "languageShort": {
+      "cs": "CS",
+      "en": "EN",
+      "es": "ES"
+    }
+  },
+  "a11y": {
+    "title": "Accessibility",
+    "close": "Close",
+    "fontSize": "Text size",
+    "contrast": "High contrast",
+    "reduceMotion": "Reduce motion",
+    "underline": "Underline links & bigger targets",
+    "reset": "Reset",
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary",
+    "menu": "Menu",
+    "imageViewer": "Image viewer"
+  },
+  "home": {
+    "kicker": "// travel log & code",
+    "heroLine1": "Stories from the road,",
+    "heroAccent": "things I build",
+    "heroLine2": "along the way.",
+    "intro": "A small corner of the internet for journeys, photos and the side projects I tinker with between flights.",
+    "ctaTrips": "Explore trips",
+    "ctaProjects": "Browse projects",
+    "stats": {
+      "trips": "Trips",
+      "projects": "Projects"
+    },
+    "terminal": {
+      "whoami": "petr — traveler · developer",
+      "stack": "Vue · TypeScript · FastAPI · Postgres",
+      "nextAdventure": "booking flights"
+    },
+    "featuredTrips": "Featured trips",
+    "latestProjects": "Latest projects",
+    "viewAll": "View all →"
+  },
+  "trips": {
+    "heading": "Travel log",
+    "intro": "Notes, routes and photos from the places I have wandered through.",
+    "empty": "No trips published yet.",
+    "readMore": "read more →",
+    "noImage": "{ no_image }"
+  },
+  "tripDetail": {
+    "gallery": "Gallery"
+  },
+  "projects": {
+    "heading": "Things I build",
+    "intro": "Side projects, experiments and tools — mostly built on weekends.",
+    "empty": "No projects published yet.",
+    "code": "⌥ Code",
+    "live": "↗ Live",
+    "private": "// private"
+  },
+  "contact": {
+    "heading": "Say hello",
+    "intro": "Got a question, an idea, or just want to swap travel tips? Drop a line — it lands straight in my inbox.",
+    "terminal": {
+      "command": "mail --to petr",
+      "awaiting": "awaiting your message"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send message",
+      "sending": "Sending…"
+    },
+    "validation": {
+      "name": "Please tell us your name.",
+      "email": "Please enter a valid email.",
+      "subject": "Please give the message a subject.",
+      "message": "Please share a few more words."
+    },
+    "success": {
+      "title": "Message sent!",
+      "body": "Thanks — I'll get back to you soon."
+    }
+  }
+}

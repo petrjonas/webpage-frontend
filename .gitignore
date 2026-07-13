@@ -1,0 +1,17 @@
+# Dependencies / build output
+node_modules/
+dist/
+.vite/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
+npm-debug.log*

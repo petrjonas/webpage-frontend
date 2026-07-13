@@ -1,0 +1,124 @@
+{
+  "nav": {
+    "about": "Sobre mí",
+    "trips": "Viajes",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "admin": "Admin",
+    "signIn": "Iniciar sesión"
+  },
+  "meta": {
+    "siteName": "Web",
+    "siteDescription": "Diario de viajes y portafolio de proyectos.",
+    "homeTitle": "Inicio",
+    "aboutTitle": "Sobre mí",
+    "tripsTitle": "Viajes",
+    "projectsTitle": "Proyectos",
+    "contactTitle": "Contacto",
+    "signInTitle": "Iniciar sesión",
+    "tripFallback": "Viaje"
+  },
+  "about": {
+    "heading": "Sobre mí",
+    "intro": "Un poco sobre quién soy, dónde he trabajado y lo que me gusta construir.",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "skills": "Habilidades",
+    "present": "Actualidad"
+  },
+  "footer": {
+    "copyright": "© {year} petr",
+    "builtWith": "hecho con Vue · FastAPI · ☕"
+  },
+  "common": {
+    "loading": "cargando…",
+    "languages": {
+      "cs": "Checo",
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "languageShort": {
+      "cs": "CS",
+      "en": "EN",
+      "es": "ES"
+    }
+  },
+  "a11y": {
+    "title": "Accesibilidad",
+    "close": "Cerrar",
+    "fontSize": "Tamaño del texto",
+    "contrast": "Alto contraste",
+    "reduceMotion": "Reducir animaciones",
+    "underline": "Subrayar enlaces y objetivos más grandes",
+    "reset": "Restablecer",
+    "skipToContent": "Saltar al contenido",
+    "primaryNav": "Principal",
+    "menu": "Menú",
+    "imageViewer": "Visor de imágenes"
+  },
+  "home": {
+    "kicker": "// diario de viaje & código",
+    "heroLine1": "Historias del camino,",
+    "heroAccent": "cosas que construyo",
+    "heroLine2": "sobre la marcha.",
+    "intro": "Un pequeño rincón de internet para viajes, fotos y los proyectos paralelos en los que trasteo entre vuelos.",
+    "ctaTrips": "Explorar viajes",
+    "ctaProjects": "Ver proyectos",
+    "stats": {
+      "trips": "Viajes",
+      "projects": "Proyectos"
+    },
+    "terminal": {
+      "whoami": "petr — viajero · desarrollador",
+      "stack": "Vue · TypeScript · FastAPI · Postgres",
+      "nextAdventure": "reservando vuelos"
+    },
+    "featuredTrips": "Viajes destacados",
+    "latestProjects": "Últimos proyectos",
+    "viewAll": "Ver todos →"
+  },
+  "trips": {
+    "heading": "Diario de viajes",
+    "intro": "Notas, rutas y fotos de los lugares por los que he andado.",
+    "empty": "Aún no hay viajes publicados.",
+    "readMore": "leer más →",
+    "noImage": "{ sin_imagen }"
+  },
+  "tripDetail": {
+    "gallery": "Galería"
+  },
+  "projects": {
+    "heading": "Lo que construyo",
+    "intro": "Proyectos paralelos, experimentos y herramientas — sobre todo de fines de semana.",
+    "empty": "Aún no hay proyectos publicados.",
+    "code": "⌥ Código",
+    "live": "↗ Live",
+    "private": "// privado"
+  },
+  "contact": {
+    "heading": "Hola",
+    "intro": "¿Tienes una pregunta, una idea o solo quieres intercambiar consejos de viaje? Escríbeme — me llega directo al buzón.",
+    "terminal": {
+      "command": "mail --to petr",
+      "awaiting": "esperando tu mensaje"
+    },
+    "form": {
+      "name": "Nombre",
+      "email": "Correo",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "sending": "Enviando…"
+    },
+    "validation": {
+      "name": "Dinos tu nombre, por favor.",
+      "email": "Introduce un correo válido.",
+      "subject": "Pon un asunto al mensaje, por favor.",
+      "message": "Cuéntanos un poco más, por favor."
+    },
+    "success": {
+      "title": "¡Mensaje enviado!",
+      "body": "Gracias — te respondo pronto."
+    }
+  }
+}
